@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CollectionsManager.Views.CollectionPage"
+             xmlns:viewModel="clr-namespace:CollectionsManager.ViewModels"
+             xmlns:models="clr-namespace:CollectionsManager.Models"
+             Title="CollectionPage">
+    <ContentPage.BindingContext>
+        <viewModel:CollectionDetailsViewModel />
+    </ContentPage.BindingContext>
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <models:Base64ToImageSourceConverter x:Key="Base64ToImageSourceConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    <ScrollView>
+    <VerticalStackLayout>
+        
+        <Label Text="{Binding Category.Name}" FontSize="Large" HorizontalOptions="Center" Margin="0,20,0,10"/>
+        <HorizontalStackLayout HorizontalOptions="Center" Margin="0,0,0,20">
+                <Button Text="Dodaj" BackgroundColor="LightGreen" Command="{Binding AddItemCommand}" HorizontalOptions="Center" Margin="0,0,0,20"/>
+                <Button Text="Raport" BackgroundColor="LightGreen" Command="{Binding ShowRaportCommand}" HorizontalOptions="Center" Margin="0,0,0,20"/>
+            </HorizontalStackLayout>
+
+
+                    <CollectionView x:Name="ItemsList" ItemsSource="{Binding Category.Items}">
+                <CollectionView.ItemsLayout>
+                    <GridItemsLayout Orientation="Vertical" Span="5"
+                     HorizontalItemSpacing="10" 
+                     VerticalItemSpacing="10" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate >
+                    <DataTemplate>
+                        <Border
+                        Stroke="Gray"
+                        StrokeThickness="2"
+                        StrokeShape="RoundRectangle 40,40,40,40"
+                        BackgroundColor="DimGray"
+                        HeightRequest="350">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding  BindingContext.ItemTappedCommand, Source={RelativeSource AncestorType={x:Type CollectionView}}}"
+                                    CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
+                            <Grid>
+                                
+                            <VerticalStackLayout Padding="10" Spacing="20">
+                                    <Image Source="{Binding ImagePath, Converter={StaticResource Base64ToImageSourceConverter}}" Aspect="AspectFit" HeightRequest="200"/>
+                                <Label Text="{Binding Name}" HorizontalOptions="Center"/>
+                            </VerticalStackLayout>
+                            <BoxView
+                                BackgroundColor="Black"
+                                Opacity="0.5"
+                                IsVisible="{Binding IsSold}"
+                                InputTransparent="True" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        
+    </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

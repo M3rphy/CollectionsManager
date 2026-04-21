@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:viewModels="clr-namespace:CollectionsManager.ViewModels"
+             xmlns:models="clr-namespace:CollectionsManager.Models"
+             x:Class="CollectionsManager.Views.AddItemPopup"
+             CanBeDismissedByTappingOutsideOfPopup="False"
+             Color="Transparent">
+    <toolkit:Popup.BindingContext>
+        <viewModels:AddItemViewModel />
+    </toolkit:Popup.BindingContext>
+    <toolkit:Popup.Resources>
+        <ResourceDictionary>
+            <models:Base64ToImageSourceConverter x:Key="Base64ToImageSourceConverter" />
+        </ResourceDictionary>
+    </toolkit:Popup.Resources>
+    <Border
+        BackgroundColor="Black"
+        Stroke="White"
+        StrokeThickness="2"
+        Padding="20" 
+        HeightRequest="700" 
+        WidthRequest="700"
+        StrokeShape="RoundRectangle 20">
+        <VerticalStackLayout >
+            <Image Source="{Binding ImagePath, Converter={StaticResource Base64ToImageSourceConverter}}" 
+              Aspect="AspectFit" HeightRequest="250"/>
+
+            <Button Command="{Binding PostImageCommand}"
+                Text="Dodaj zdjęcie"
+                CornerRadius="15"
+                HeightRequest="30"
+                BackgroundColor="LightGreen"/>
+            <Label 
+            Text="Nazwa:"
+            VerticalOptions="Center"/>
+            <Entry
+            Text="{Binding Name}"
+            VerticalOptions="Center"/>
+            <Label
+            Text="Opis:"
+            VerticalOptions="Center"/>
+            <Entry
+            Text="{Binding Description}"
+            VerticalOptions="Center"/>
+            <Picker x:Name="ConditionPicker"
+                ItemsSource="{Binding Condition}"
+                SelectedItem="{Binding SelectedCondition}"
+                Title="Stan"
+                VerticalOptions="Center"/>
+            <Label
+            Text="Wartość:"
+            VerticalOptions="Center"/>
+            <Entry
+            Text="{Binding Price}"
+            Keyboard="Numeric"
+            VerticalOptions="Center"/>
+            <Label
+            Text="Ocena:"
+            VerticalOptions="Center"/>
+            <Entry
+            Text="{Binding Rating}"
+            Keyboard="Numeric"
+            VerticalOptions="Center"/>
+            <Button
+            Text="Zapisz"
+            Command="{Binding SaveItemCommand}"
+            VerticalOptions="Center"
+            BackgroundColor="LightGreen"/>
+        </VerticalStackLayout>
+    </Border>
+</toolkit:Popup>
