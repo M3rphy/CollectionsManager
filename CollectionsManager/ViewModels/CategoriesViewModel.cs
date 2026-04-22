@@ -1,4 +1,5 @@
 ﻿using CollectionsManager.Models;
+using CollectionsManager.Services;
 using CollectionsManager.Views;
 using CommunityToolkit.Maui.Views;
 using CommunityToolkit.Mvvm.Input;
@@ -22,7 +23,7 @@ namespace CollectionsManager.ViewModels
         {
             Categories = new ObservableCollection<Category>();
             _ = LoadDataAsync();
-            Debug.WriteLine("Ścieszka Pliku"+DataManager.GetFilePath());
+            Debug.WriteLine("Ścieżka Pliku"+DataManager.GetFilePath());
             ShowNewCategorySheet = new AsyncRelayCommand(ShowNewCategorySheetAsync);
             CategoryTappedCommand = new RelayCommand<Category>(OnCategoryTapped);
         }

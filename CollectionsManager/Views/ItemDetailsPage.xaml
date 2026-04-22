@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              xmlns:viewModel="clr-namespace:CollectionsManager.ViewModels"
-             xmlns:models="clr-namespace:CollectionsManager.Models"
+             xmlns:services="clr-namespace:CollectionsManager.Services"
              x:Class="CollectionsManager.Views.ItemDetailsPopup"
              Title="ItemDetail">
     <ContentPage.BindingContext>
@@ -11,7 +11,7 @@
     </ContentPage.BindingContext>
     <ContentPage.Resources>
         <ResourceDictionary>
-            <models:Base64ToImageSourceConverter x:Key="Base64ToImageSourceConverter" />
+            <services:Base64ToImageSourceConverter x:Key="Base64ToImageSourceConverter" />
         </ResourceDictionary>
     </ContentPage.Resources>
     <VerticalStackLayout >

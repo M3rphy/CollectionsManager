@@ -13,14 +13,43 @@ namespace CollectionsManager.ViewModels
 {
     public class AddItemViewModel : ObservableObject
     {
-        private string imagePath;
-        public string ImagePath
-        {
-            get => imagePath;
-            set => SetProperty(ref imagePath, value);
+        private Item _item = new Item();
+        public string ImagePath 
+        { 
+            get =>_item.ImagePath;
+            set
+            {
+                if (_item.ImagePath != value)
+                {
+                    _item.ImagePath = value;
+                    OnPropertyChanged();
+                }
+            }
         }
-        public string Name { get; set; }
-        public string Description { get; set; }
+        public string Name
+        {
+            get => _item.Name;
+            set
+            {
+                if (_item.Name != value)
+                {
+                    _item.Name = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+        public string Description
+        {
+            get => _item.Description;
+            set
+            {
+                if (_item.Description != value)
+                {
+                    _item.Description = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
         public ObservableCollection<string> Condition { get; set; } = new()
         {
             "Nowy",
@@ -29,14 +58,45 @@ namespace CollectionsManager.ViewModels
             "Sprzedany",
             "Chce kupić"
         };
-        private string selectedCondition;
         public string SelectedCondition
         {
-            get => selectedCondition;
-            set => selectedCondition = value;
+            get => _item.Condition;
+            set
+            {
+                if (_item.Condition != value)
+                {
+                    _item.Condition = value;
+                    OnPropertyChanged();
+                }
+            }
         }
-        public int Price { get; set; }
-        public int Rating { get; set; }
+        public int Price
+        {
+            get => _item.Price;
+            set
+            {
+                if (_item.Price != value)
+                {
+                    _item.Price = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public int Rating
+        {
+            
+                get => _item.Rating;
+                set
+            {
+                    if (_item.Rating != value)
+                    {
+                        _item.Rating = value;
+                        OnPropertyChanged();
+                    }
+                }
+            
+        }
 
 
 

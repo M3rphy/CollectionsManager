@@ -44,7 +44,7 @@ namespace CollectionsManager.Models
             OnPropertyChanged(nameof(IsSold));
         }
 
-        public Item(string name, string description, string condition, int price, int rating, string imagePath)
+        public Item(string name= "", string description = "", string condition = "", int price = 0, int rating = 0, string imagePath = "")
         {
             Name = name;
             Description = description;

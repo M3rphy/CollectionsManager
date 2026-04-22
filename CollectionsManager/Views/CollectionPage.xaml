@@ -3,14 +3,14 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="CollectionsManager.Views.CollectionPage"
              xmlns:viewModel="clr-namespace:CollectionsManager.ViewModels"
-             xmlns:models="clr-namespace:CollectionsManager.Models"
+             xmlns:services="clr-namespace:CollectionsManager.Services"
              Title="CollectionPage">
     <ContentPage.BindingContext>
         <viewModel:CollectionDetailsViewModel />
     </ContentPage.BindingContext>
     <ContentPage.Resources>
         <ResourceDictionary>
-            <models:Base64ToImageSourceConverter x:Key="Base64ToImageSourceConverter" />
+            <services:Base64ToImageSourceConverter x:Key="Base64ToImageSourceConverter" />
         </ResourceDictionary>
     </ContentPage.Resources>
     <ScrollView>

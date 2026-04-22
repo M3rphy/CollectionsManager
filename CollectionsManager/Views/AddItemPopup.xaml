@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              xmlns:viewModels="clr-namespace:CollectionsManager.ViewModels"
-             xmlns:models="clr-namespace:CollectionsManager.Models"
+             xmlns:services="clr-namespace:CollectionsManager.Services"
              x:Class="CollectionsManager.Views.AddItemPopup"
              CanBeDismissedByTappingOutsideOfPopup="False"
              Color="Transparent">
@@ -12,7 +12,7 @@
     </toolkit:Popup.BindingContext>
     <toolkit:Popup.Resources>
         <ResourceDictionary>
-            <models:Base64ToImageSourceConverter x:Key="Base64ToImageSourceConverter" />
+            <services:Base64ToImageSourceConverter x:Key="Base64ToImageSourceConverter" />
         </ResourceDictionary>
     </toolkit:Popup.Resources>
     <Border
